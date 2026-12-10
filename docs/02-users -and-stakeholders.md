@@ -195,66 +195,76 @@ US-12 — Group departure
 As a group member, I want to leave a group once all my financial obligations and pending requests have been resolved, so that I can stop participating without affecting the financial records of other members.
 
 
-8. Roles and Permissions Matrix
-Rather than having one extremely wide matrix, I recommend separating it into four categories.
+## 8. Roles and Permissions Matrix
 
-Legend:
+The roles and permissions matrix is separated into four categories: Group Management, Expense Management, Repayment and Refund Management, and Account Management.
+
+**Legend:**
+
 - Y — Allowed
 - N — Not allowed
 - C — Allowed subject to conditions
 - R — Can initiate a request, subject to approval
 - — — Not applicable to this role
-8.1 Group Management Permissions
-Action	Registered user (outside group)	Regular member	Group Leader	Former member
-Create group	Y	Y	Y	Y
-Join group	C	—	—	C
-Rename group	N	N	Y	N
-Delete group	N	N	C	N
-Invite members	N	N	Y	N
-Remove members	N	N	C	N
-Leave group	—	C	C	—
-Promote member to Leader	N	N	Y	N
-Demote Group Leader	N	N	C	N
-Transfer leadership	N	N	Y	N
-View group members	N	Y	Y	N
-Rejoin group	—	—	—	C
-View historical group records	N	Y	Y	C
 
-Conditions:
+### 8.1 Group Management Permissions
+
+| Action | Registered User (Outside Group) | Regular Member | Group Leader | Former Member |
+| --- | :---: | :---: | :---: | :---: |
+| Create group | Y | Y | Y | Y |
+| Join group | C | — | — | C |
+| Rename group | N | N | Y | N |
+| Delete group | N | N | C | N |
+| Invite members | N | N | Y | N |
+| Remove members | N | N | C | N |
+| Leave group | — | C | C | — |
+| Promote member to Leader | N | N | Y | N |
+| Demote Group Leader | N | N | C | N |
+| Transfer leadership | N | N | Y | N |
+| View group members | N | Y | Y | N |
+| Rejoin group | — | — | — | C |
+| View historical group records | N | Y | Y | C |
+
+**Conditions:**
+
 - Joining or rejoining a group requires an invitation from a Group Leader.
 - Members cannot leave or be removed while they have outstanding financial obligations, refunds or pending financial approval requests.
 - Having a zero net balance alone does not guarantee eligibility to leave.
 - A group cannot be deleted while unsettled financial obligations remain.
 - Demoting a Leader must not leave an active group without a Leader.
-- If the last Leader leaves without appointing a successor, leadership is automatically reassigned.
+- If the last Leader leaves without appointing a successor, leadership is automatically reassigned to a remaining member, if one exists.
 - Former members retain read-only access to historical records up to their departure.
-8.2 Expense Management Permissions
-Action	Regular member	Group Leader	Expense creator	Expense payer	Expense participant	Former member
-Create expense	C	C	—	—	—	N
-View expense details	Y	Y	Y	Y	Y	C
-View individual orders and prices	Y	Y	Y	Y	Y	C
-View individual expense shares	Y	Y	Y	Y	Y	C
-Select payers during creation	—	—	Y	—	—	N
-Select participants during creation	—	—	Y	—	—	N
-Confirm own payment amount	—	—	—	Y	—	N
-Confirm own expense share	—	—	—	—	Y	N
-Reject assigned expense share	—	—	—	—	Y	N
-Exclude oneself before confirmation	C	C	C	C	Y	N
-Customise own expense share before confirmation	C	C	C	C	Y	N
-Request expense modification	N	R	R	—	—	N
-Request expense deletion	N	R	R	—	—	N
-Request modification of own expense share	C	C	C	C	R	N
-Request correction of own payment amount	—	—	C	R	—	N
-Approve financial modifications	C	C	C	C	C	N
-Approve expense deletion	C	C	C	C	C	N
-Flag expense	Y	Y	Y	Y	Y	N
-Respond to flagged expense	—	—	—	Y	—	N
-Cancel own pending request	C	C	C	C	C	N
-Modify fully settled expense directly	N	N	N	N	N	N
-Delete fully settled expense	N	N	N	N	N	N
-View expense modification history	Y	Y	Y	Y	Y	C
 
-Conditions:
+### 8.2 Expense Management Permissions
+
+| Action | Regular Member | Group Leader | Expense Creator | Expense Payer | Expense Participant | Former Member |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Create expense | C | C | — | — | — | N |
+| View expense details | Y | Y | Y | Y | Y | C |
+| View individual orders and prices | Y | Y | Y | Y | Y | C |
+| View individual expense shares | Y | Y | Y | Y | Y | C |
+| Select payers during creation | — | — | Y | — | — | N |
+| Select participants during creation | — | — | Y | — | — | N |
+| Confirm own payment amount | — | — | — | Y | — | N |
+| Confirm own expense share | — | — | — | — | Y | N |
+| Reject assigned expense share | — | — | — | — | Y | N |
+| Exclude oneself before confirmation | C | C | C | C | Y | N |
+| Customise own expense share before confirmation | C | C | C | C | Y | N |
+| Request expense modification | N | R | R | — | — | N |
+| Request expense deletion | N | R | R | — | — | N |
+| Request modification of own expense share | C | C | C | C | R | N |
+| Request correction of own payment amount | — | — | C | R | — | N |
+| Approve financial modifications | C | C | C | C | C | N |
+| Approve expense deletion | C | C | C | C | C | N |
+| Flag expense | Y | Y | Y | Y | Y | N |
+| Respond to flagged expense | — | — | — | Y | — | N |
+| Cancel own pending request | C | C | C | C | C | N |
+| Modify fully settled expense directly | N | N | N | N | N | N |
+| Delete fully settled expense | N | N | N | N | N | N |
+| View expense modification history | Y | Y | Y | Y | Y | C |
+
+**Conditions:**
+
 - Expense creators must belong to the group and be involved in the expense.
 - Financial modifications and deletions require approval from all financially affected members.
 - Group Leaders cannot bypass financial approval requirements.
@@ -262,31 +272,35 @@ Conditions:
 - Only the request initiator may cancel their pending request.
 - Partially settled expenses may be modified or deleted through the approval process, provided previous repayments are accounted for.
 - Late-joining members may view historical expenses but cannot modify expenses recorded before they joined.
-- Any current group member can flag an expense, even if they did not participate.
+- Late-joining members are considered current group members rather than former members.
+- Any current group member can flag an expense, even if they did not participate in the expense.
 - Fully settled expenses are read-only.
 - Former members can only access authorised historical records.
-These restrictions follow your expense ownership, modification and dispute requirements. Pasted text(20261210-161456).txt
+- Individuals who have never belonged to the group cannot access its expense records.
 
-8.3 Repayment and Refund Permissions
-Action	Regular member	Group Leader	Repayment sender	Repayment recipient	Former member
-View outstanding balances	Y	Y	Y	Y	C
-View original financial obligations	Y	Y	Y	Y	C
-View simplified debts	Y	Y	Y	Y	C
-View repayment history	Y	Y	Y	Y	C
-Initiate repayment record	—	—	Y	Y	N
-Confirm repayment	—	—	Y	Y	N
-Reject repayment	—	—	Y	Y	N
-Record partial repayment	—	—	Y	Y	N
-Record full repayment	—	—	Y	Y	N
-Settle individual expense	—	—	C	C	N
-Settle overall simplified debt	—	—	C	C	N
-Request repayment correction	—	—	R	R	N
-Approve repayment correction	—	—	Y	Y	N
-Request repayment cancellation	—	—	R	R	N
-Approve repayment cancellation	—	—	Y	Y	N
-View refund records	Y	Y	Y	Y	C
+### 8.3 Repayment and Refund Permissions
 
-Conditions:
+| Action | Regular Member | Group Leader | Repayment Sender | Repayment Recipient | Former Member |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| View outstanding balances | Y | Y | Y | Y | C |
+| View original financial obligations | Y | Y | Y | Y | C |
+| View simplified debts | Y | Y | Y | Y | C |
+| View repayment history | Y | Y | Y | Y | C |
+| Initiate repayment record | — | — | Y | Y | N |
+| Confirm repayment | — | — | Y | Y | N |
+| Reject repayment | — | — | Y | Y | N |
+| Record partial repayment | — | — | Y | Y | N |
+| Record full repayment | — | — | Y | Y | N |
+| Settle individual expense | — | — | C | C | N |
+| Settle overall simplified debt | — | — | C | C | N |
+| Request repayment correction | — | — | R | R | N |
+| Approve repayment correction | — | — | Y | Y | N |
+| Request repayment cancellation | — | — | R | R | N |
+| Approve repayment cancellation | — | — | Y | Y | N |
+| View refund records | Y | Y | Y | Y | C |
+
+**Conditions:**
+
 - Both the repayment sender and recipient must confirm a repayment.
 - Pending, rejected and cancelled repayments do not reduce outstanding debts.
 - The same real-world transfer must not be recorded as multiple repayments.
@@ -295,21 +309,36 @@ Conditions:
 - Refunds are displayed separately from ordinary debts.
 - Refund settlement requires confirmation from both the refund sender and recipient.
 - Group Leaders have no additional authority over another member's repayment.
-These permissions follow your settlement responsibilities in Question 6. Pasted text(20261210-161456).txt
+- Former members may only view historical financial records up to their departure.
 
-8.4 Account Management Permissions
-Action	Registered user
-Manage own account	Y
-Change email address	Y
-Deactivate own account	C
-Delete own account	C
-Delete another user's account	N
-Delete own outstanding financial obligations directly	N
-Access unauthorised group records	N
+### 8.4 Account Management Permissions
 
-Conditions:
+| Action | Registered User |
+| --- | :---: |
+| Manage own account | Y |
+| Change email address | Y |
+| Deactivate own account | C |
+| Delete own account | C |
+| Delete another user's account | N |
+| Delete own outstanding financial obligations directly | N |
+| Access unauthorised group records | N |
+
+**Conditions:**
+
 - Ordinary account deletion is prohibited while the user has outstanding financial obligations or pending financial approval requests.
 - Account deactivation must preserve financial records and outstanding obligations.
 - Changing an email address must not affect financial records.
 - Creating a new account does not eliminate obligations associated with the original account.
 - Financial record retention is subject to applicable privacy requirements.
+
+### 8.5 Role Relationships
+
+The roles defined in the permissions matrices are not mutually exclusive. A registered user may be a Regular Member or Group Leader within a group while simultaneously holding different expense-specific and repayment-specific roles.
+
+Group roles determine administrative permissions, while expense and repayment roles determine financial responsibilities within specific records.
+
+A permission marked as not applicable (—) does not necessarily prohibit the user from performing that action. The user may obtain the relevant permission through another applicable role, subject to the established business rules.
+
+Administrative privileges do not override financial approval requirements or financial integrity restrictions.
+
+Permissions are evaluated in the context of the relevant group, expense or repayment record. All applicable membership, historical access and financial restrictions take precedence over permissions granted by individual roles.
