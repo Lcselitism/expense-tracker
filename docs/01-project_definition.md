@@ -45,7 +45,7 @@ Right now my goal is just to make it an expense tracking application, so it shou
 
 ### 10) Constraints and assumptions
 
-The constraints are that I am trying to finish this project by January 6th. This can be done with internet access and people are trusted to record their expense accurately. (of course we can upgrade this in the future where we can add taking picture of reciept so we can skip even the manual recording of bill). For GST and service tax as I mentioned, it should be divided equally by number of people, not by the cost of each persons order.
+The constraints are that I am trying to finish this project by end of January. This can be done with internet access and people are trusted to record their expense accurately. (of course we can upgrade this in the future where we can add taking picture of reciept so we can skip even the manual recording of bill). For GST and service tax as I mentioned, it should be divided equally by number of people, not by the cost of each persons order.
 
 ### 11) Success criteria
 
