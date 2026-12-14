@@ -14,7 +14,7 @@
 - [x] Stage 1 — Project definition
 - [x] Stage 2 — Users and stakeholders
 - [x] Stage 3 — Requirements analysis
-- [ ] Stage 4 — Scope and MVP definition
+- [x] Stage 4 — Scope and MVP definition
 - [ ] Stage 5 — Use cases and user journeys
 - [ ] Stage 6 — Technology selection
 - [ ] Stage 7 — High-level architecture
@@ -40,9 +40,10 @@
 | Stage 1 | 01-project-definition.md | Completed |
 | Stage 2 | 02-users-and-stakeholders.md | Completed |
 | Stage 3 | 03-requirements-analysis.md | Completed |
-| Stage 4 | 04-scope-and-mvp.md | In Progress |
+| Stage 4 | 04-scope-and-mvp.md | Completed |
+| Stage 5 | 05-use-cases.md | In Progress |
 
 
 ## 4. Current Stage
 
-Stage 4 — Scope and MVP Definition
+Stage 5 — Use cases and user journeys
